@@ -146,7 +146,7 @@ function PublishForm({ userId }: { userId: string }) {
         <div><h2>Item photos</h2><p>Photos are public. Keep identifying marks and personal information out of the frame.</p></div>
         <label className="fl-upload"><Camera aria-hidden="true" /><strong>Add photos</strong><span>Up to five photos, 5 MB each</span><input type="file" aria-label="Add item photos" multiple accept={formats.map(format => `image/${format}`).join(',')} onChange={addPhotos} /></label>
         {photos.length > 0 && <div className="fl-upload-previews">{photos.map((file, index) => <div key={`${file.name}-${index}`}><PhotoPreview file={file} /><button type="button" aria-label={`Remove ${file.name}`} onClick={() => setPhotos(current => current.filter((_, position) => position !== index))}><X aria-hidden="true" size={16} /></button></div>)}</div>}
-        <button type="button" className="fl-button fl-ai-button" disabled={!assistantPhoto || loadingCategories} onClick={assist}><Sparkles size={17} aria-hidden="true" />{working === 'assist' ? 'Generating suggestions…' : 'Draft with AI'}</button>
+        <div className="fl-ai-assistant"><div><strong>AI listing assistant</strong><p>Generate editable suggestions from an item photo.</p></div><button type="button" className="fl-button fl-ai-button" disabled={!assistantPhoto || loadingCategories} onClick={assist}><Sparkles size={17} aria-hidden="true" />{working === 'assist' ? 'Generating suggestions…' : 'Generate details with AI'}</button></div>
         {photos.length > 0 && !assistantPhoto && <small>AI drafting needs a JPEG, PNG, or WebP photo up to 4 MB.</small>}
         {feedback && <p className="fl-success" role="status">{feedback}</p>}
       </fieldset>

@@ -2,8 +2,8 @@ import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider, isConfigured, useAuth } from './lib'
-import { AuthPage, Browse, Home, ItemDetail, Layout, Publish } from './site'
-import { ClaimPage, Dashboard } from './claims'
+import { AuthPage, Browse, Home, ItemDetail, Layout, Publish, SubmitClaim } from './site'
+import { ClaimPage, Dashboard, MessagesPage, ProfilePage } from './claims'
 
 function Protected({ children }: { children: ReactNode }) {
   const { loading, user } = useAuth()
@@ -18,7 +18,9 @@ const titles: Record<string, string> = {
   '/publish': 'Report a found item',
   '/login': 'Log in',
   '/register': 'Create an account',
-  '/dashboard': 'Your dashboard',
+  '/dashboard': 'Claim management',
+  '/messages': 'Messages',
+  '/profile': 'Profile and notifications',
 }
 
 function PageTitle() {
@@ -43,10 +45,13 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="browse" element={<Browse />} />
             <Route path="items/:id" element={<ItemDetail />} />
+            <Route path="items/:id/claim" element={<Protected><SubmitClaim /></Protected>} />
             <Route path="publish" element={<Protected><Publish /></Protected>} />
             <Route path="login" element={<AuthPage />} />
             <Route path="register" element={<AuthPage />} />
             <Route path="dashboard" element={<Protected><Dashboard /></Protected>} />
+            <Route path="messages" element={<Protected><MessagesPage /></Protected>} />
+            <Route path="profile" element={<Protected><ProfilePage /></Protected>} />
             <Route path="claims/:id" element={<Protected><ClaimPage /></Protected>} />
             <Route path="*" element={<section className="container panel stack"><h1>Page not found</h1><Link to="/browse">Browse found items</Link></section>} />
           </Route>

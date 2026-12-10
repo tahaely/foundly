@@ -1,7 +1,7 @@
-import { Bell } from 'lucide-react'
+import { Bell, MessageSquare, ShieldCheck, UserRound } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, NavLink, useParams } from 'react-router'
 import { supabase, useAuth } from '../lib'
 import { ProfileControls } from '../site/profile'
 import './claims.css'
@@ -167,7 +167,7 @@ function ClaimFields({ itemId }: { itemId: string }) {
 
   return (
     <form className="panel stack claims-form" onSubmit={submit}>
-      <h2>Claim this item</h2>
+      <h2 className="claims-lock"><ShieldCheck aria-hidden="true" /> Private ownership evidence</h2>
       <label>Why do you think this item is yours?
         <textarea name="explanation" required rows={3} />
       </label>
@@ -232,13 +232,15 @@ export function Dashboard() {
 
   return (
     <section className="container stack claims-page">
-      <h1>Claims dashboard</h1>
-      <ProfileControls key={user.id} userId={user.id} />
+      <header className="fl-page-heading">
+        <h1>Claim management</h1>
+        <p>Compare ownership evidence and manage returns for the items you found.</p>
+      </header>
       {error && <LoadError error={error} reload={reload} />}
       {!data && !error && <p role="status">Loading claims…</p>}
       {data && (
-        <>
-          <section className="stack">
+        <div className="claims-dashboard-grid">
+          <section className="stack claims-dashboard-section">
             <h2>Claims on items you found</h2>
             {data.ownedItems.length === 0 && <p className="muted">You haven’t reported any found items yet.</p>}
             {data.ownedItems.map((item) => {
@@ -258,7 +260,7 @@ export function Dashboard() {
               )
             })}
           </section>
-          <section className="stack">
+          <section className="stack claims-dashboard-section">
             <h2>Your submitted claims</h2>
             {data.claims.filter((claim) => claim.claimant_id === user.id).length === 0 &&
               <p className="muted">You haven’t submitted any claims yet.</p>}
@@ -267,10 +269,11 @@ export function Dashboard() {
                 <h3><Link to={`/claims/${claim.id}`}>{data.items.get(claim.item_id)?.title ?? 'View claim'}</Link></h3>
                 <p className="claims-status">{formatLabel(claim.status)}</p>
                 {data.items.get(claim.item_id)?.status === 'returned' && <p>Item returned</p>}
+                <Link className="fl-text-link" to={`/claims/${claim.id}`}>Open conversation</Link>
               </article>
             ))}
           </section>
-        </>
+        </div>
       )}
     </section>
   )
@@ -362,6 +365,48 @@ function claimSubscriptions(scope: string): Subscription[] {
   ]
 }
 
+async function loadConversations(userId: string) {
+  const claims = (resultData(await supabase.from('claims').select('id,item_id,claimant_id,status')
+    .order('created_at', { ascending: false })) ?? []) as Pick<Claim, 'id' | 'item_id' | 'claimant_id' | 'status'>[]
+  if (!claims.length) return []
+  const items = (resultData(await supabase.from('items').select(itemColumns)
+    .in('id', [...new Set(claims.map(claim => claim.item_id))])) ?? []) as Item[]
+  const byId = new Map(items.map(item => [item.id, item]))
+  return claims.flatMap(claim => {
+    const item = byId.get(claim.item_id)
+    return item && (item.finder_id === userId || claim.claimant_id === userId)
+      ? [{ id: claim.id, title: item.title, status: claim.status }]
+      : []
+  })
+}
+
+const conversationSubscriptions = (): Subscription[] => [{ table: 'claims' }]
+
+function ConversationList({ userId }: { userId: string }) {
+  const { data, error, reload } = useLiveData(userId, loadConversations, conversationSubscriptions)
+  return <nav className="panel claims-inbox" aria-label="Conversations">
+    <h2>Conversations</h2>
+    {error && <LoadError error={error} reload={reload} />}
+    {!data && !error && <p role="status">Loading conversations…</p>}
+    {data?.length === 0 && <p className="muted">Your claim conversations will appear here.</p>}
+    {data?.map(conversation => <NavLink key={conversation.id} to={`/claims/${conversation.id}`}>
+      <MessageSquare aria-hidden="true" /><span><strong>{conversation.title}</strong><small className="claims-status muted">{formatLabel(conversation.status)}</small></span>
+    </NavLink>)}
+  </nav>
+}
+
+export function MessagesPage() {
+  const { user } = useAuth()
+  if (!user) return null
+  return <section className="container stack claims-page">
+    <header className="fl-page-heading"><h1>Messages</h1><p>Talk privately with the finder or claimant.</p></header>
+    <div className="claims-inbox-layout">
+      <ConversationList userId={user.id} />
+      <div className="panel claims-inbox-empty"><MessageSquare aria-hidden="true" /><p>Select a conversation to view messages.</p></div>
+    </div>
+  </section>
+}
+
 export function ClaimPage() {
   const { id } = useParams<'id'>()
   const { user, loading } = useAuth()
@@ -374,26 +419,28 @@ export function ClaimPage() {
 
   return (
     <section className="container stack claims-page">
-      <Link to="/dashboard">Back to dashboard</Link>
+      <Link to="/messages">← All conversations</Link>
       {error && <LoadError error={error} reload={reload} />}
       {(!validId || data === null) && <p>This claim is unavailable.</p>}
       {validId && data === undefined && !error && <p role="status">Loading claim…</p>}
       {data && (
-        <>
+        <div className="claims-inbox-layout claims-thread">
+          <ConversationList userId={user.id} />
+          <div className="panel stack claims-thread-panel">
           <header className="stack">
             <h1>{data.item.title}</h1>
             <p className="claims-status">Claim {formatLabel(data.claim.status)}</p>
             {data.item.status === 'returned' && <p>Item returned</p>}
           </header>
-          <section className="panel stack">
-            <h2>Claim details</h2>
+          <details className="claims-thread-details">
+            <summary>Private claim details</summary>
             <dl className="claims-comparison">
               <div><dt>Explanation</dt><dd>{data.claim.explanation}</dd></div>
               <div><dt>Identifying details</dt><dd>{data.claim.details}</dd></div>
               {data.claim.evidence && <div><dt>Supporting evidence</dt><dd>{data.claim.evidence}</dd></div>}
             </dl>
-          </section>
-          <section className="panel stack">
+          </details>
+          <section className="stack">
             <h2>Messages</h2>
             {data.messages.length === 0 && <p className="muted">No messages yet.</p>}
             <ol className="stack claims-messages" aria-label="Claim messages" aria-live="polite" aria-relevant="additions">
@@ -411,7 +458,8 @@ export function ClaimPage() {
               <MessageForm key={scope} claimId={data.claim.id} reload={reload} />
             )}
           </section>
-        </>
+          </div>
+        </div>
       )}
     </section>
   )
@@ -472,9 +520,8 @@ export function NotificationBell() {
 function Notifications({ userId }: { userId: string }) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
-  const { data, error, reload } = useLiveData(userId, loadNotifications, notificationSubscriptions)
-  const markRead = useAction()
-  const unread = data?.filter((notification) => !notification.read_at).length ?? 0
+  const feed = useLiveData(userId, loadNotifications, notificationSubscriptions)
+  const unread = feed.data?.filter(notification => !notification.read_at).length ?? 0
 
   return (
     <div className="claims-notifications" onKeyDown={(event) => {
@@ -485,11 +532,42 @@ function Notifications({ userId }: { userId: string }) {
     }}>
       <button className="button" type="button" aria-expanded={open} aria-controls={panelId}
         aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}
-        onClick={() => setOpen((value) => !value)}>
-        <Bell size={18} aria-hidden="true" />
-        {unread > 0 && <span aria-hidden="true">{unread}</span>}
+        onClick={() => setOpen(value => !value)}>
+        <Bell size={18} aria-hidden="true" />{unread > 0 && <span aria-hidden="true">{unread}</span>}
       </button>
       <div id={panelId} className="panel claims-notification-panel" hidden={!open}>
+        {open && <NotificationFeed feed={feed} onFollow={() => setOpen(false)} />}
+      </div>
+    </div>
+  )
+}
+
+export function ProfilePage() {
+  const { user } = useAuth()
+  const feed = useLiveData(user?.id ?? null, loadNotifications, notificationSubscriptions)
+  if (!user) return null
+  return <section className="container stack claims-page">
+    <header className="fl-page-heading"><h1><UserRound aria-hidden="true" /> Profile</h1><p>Manage your account and keep up with your claims.</p></header>
+    <div className="claims-dashboard-grid">
+      <section className="stack claims-dashboard-section"><h2>Your activity</h2>
+        <ProfileControls key={user.id} userId={user.id} />
+        <Link className="button" to="/dashboard">Manage your claims</Link>
+        <Link className="button" to="/messages">Open your conversations</Link>
+      </section>
+      <section className="panel"><NotificationFeed feed={feed} /></section>
+    </div>
+  </section>
+}
+
+function NotificationFeed({ feed, onFollow }: {
+  feed: { data?: Notification[]; error?: string; reload: () => void }
+  onFollow?: () => void
+}) {
+  const { data, error, reload } = feed
+  const markRead = useAction()
+  const unread = data?.filter((notification) => !notification.read_at).length ?? 0
+
+  return (
         <div className="stack">
           <h2>Notifications</h2>
           {unread > 0 && (
@@ -506,7 +584,7 @@ function Notifications({ userId }: { userId: string }) {
             <ul className="claims-notification-list">
               {data.map((notification) => (
                 <li key={notification.id}>
-                  <Link to={`/claims/${notification.claim_id}`} onClick={() => setOpen(false)}>
+                  <Link to={`/claims/${notification.claim_id}`} onClick={onFollow}>
                     {notificationLabels[notification.kind] ?? formatLabel(notification.kind)}
                   </Link>
                   <time className="muted" dateTime={notification.created_at}>{displayDate(notification.created_at)}</time>
@@ -515,8 +593,6 @@ function Notifications({ userId }: { userId: string }) {
               ))}
             </ul>
           )}
-        </div>
-      </div>
     </div>
   )
 }

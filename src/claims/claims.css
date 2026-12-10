@@ -116,3 +116,29 @@
   text-decoration: underline;
   text-underline-offset: .15em;
 }
+
+.claims-dashboard-grid, .claims-inbox-layout { display: grid; align-items: start; gap: 1rem; }
+.claims-dashboard-grid > *, .claims-inbox-layout > * { min-width: 0; }
+.claims-dashboard-section { align-content: start; }
+.claims-inbox, .claims-inbox-empty { display: grid; gap: .7rem; }
+.claims-inbox h2 { font-size: 1.1rem; }
+.claims-inbox > a { display: flex; align-items: center; gap: .65rem; padding: .7rem .55rem; border-radius: .55rem; overflow-wrap: anywhere; }
+.claims-inbox > a:hover, .claims-inbox > a.active { background: #ecfdf5; color: var(--accent); }
+.claims-inbox > a small { display: block; }
+.claims-inbox-empty { min-height: 15rem; place-content: center; justify-items: center; text-align: center; color: var(--muted); }
+.claims-thread-panel { min-height: 25rem; align-content: start; }
+.claims-thread-panel h1 { font-size: clamp(1.4rem, 4vw, 1.875rem); }
+.claims-thread-panel header { gap: .35rem; border-bottom: 1px solid var(--border); padding-bottom: .75rem; }
+.claims-thread-details summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+.claims-thread-details dl { margin-block-start: .75rem; }
+.claims-messages > li { max-width: min(100%, 34rem); justify-self: start; background: #f1f5f9; }
+.claims-messages > .claims-own-message { justify-self: end; background: #ecfdf5; }
+.claims-lock, .claims-page .fl-page-heading h1 { display: flex; align-items: center; gap: .5rem; }
+.claims-lock svg { color: var(--accent); }
+@media (min-width: 52rem) {
+  .claims-dashboard-grid { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+  .claims-inbox-layout { grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.4fr); }
+}
+@media (max-width: 51.99rem) {
+  .claims-thread .claims-inbox, .claims-inbox-empty { display: none; }
+}
