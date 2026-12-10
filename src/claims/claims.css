@@ -1,0 +1,118 @@
+.claims-form label {
+  display: grid;
+  gap: .35rem;
+  font-weight: 600;
+}
+
+.claims-form textarea {
+  width: 100%;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.claims-form button,
+.claims-notification-panel button {
+  justify-self: start;
+}
+
+.claims-status {
+  text-transform: capitalize;
+}
+
+.claims-review {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.claims-review a,
+.claims-notification-list a {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.claims-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+
+.claims-comparison > div,
+.claims-messages > li {
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  padding: .75rem;
+}
+
+.claims-comparison dt {
+  font-weight: 650;
+  margin-bottom: .25rem;
+}
+
+.claims-comparison dd,
+.claims-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.claims-actions,
+.claims-message-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem;
+}
+
+.claims-messages > .claims-own-message {
+  background: var(--background);
+}
+
+.claims-message-meta time,
+.claims-notification-list time {
+  font-size: .85rem;
+}
+
+.claims-notifications {
+  position: relative;
+}
+
+.claims-notification-panel {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(100% + .5rem);
+  inset-inline-end: 0;
+  width: min(21rem, calc(100vw - 2rem));
+  box-shadow: 0 .5rem 1.5rem #182a2320;
+}
+
+.claims-notification-panel h2 {
+  font-size: 1.25rem;
+}
+
+.claims-notification-list {
+  max-height: min(24rem, 55vh);
+  overflow: auto;
+}
+
+.claims-notification-list li {
+  display: grid;
+  gap: .2rem;
+  padding: .65rem .25rem;
+  border-top: 1px solid var(--border);
+}
+
+.claims-notification-list strong {
+  font-size: .8rem;
+  color: var(--accent);
+}
+
+.claims-page {
+  padding-block: clamp(1.5rem, 5vw, 3rem);
+}
+
+.claims-page > a,
+.claims-page h3 a {
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
