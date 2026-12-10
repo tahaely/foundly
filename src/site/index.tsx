@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
-import { Backpack, CreditCard, Headphones, KeyRound, Shirt, Watch } from 'lucide-react'
+import { ArrowRight, Backpack, CreditCard, Headphones, KeyRound, MapPin, Package, Plus, Search, Shirt, Watch } from 'lucide-react'
 import { supabase, useAuth } from '../lib'
 import { ClaimForm, NotificationBell } from '../claims'
 import { errorMessage, formatDate, photoUrl, readCategories, searchListings, withPhotos, type Category, type Item, type Listing } from './data'
@@ -10,16 +10,11 @@ export { AuthPage } from './auth'
 export { Publish } from './publish'
 
 type IconName = 'box' | 'search' | 'pin' | 'arrow' | 'plus'
-const iconPaths: Record<IconName, ReactNode> = {
-  box: <><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9m-4.5-15.8 9 4.5"/></>,
-  search: <><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>,
-  pin: <><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></>,
-  arrow: <path d="M4 12h15m-6-6 6 6-6 6"/>,
-  plus: <path d="M12 5v14M5 12h14"/>,
-}
+const icons = { box: Package, search: Search, pin: MapPin, arrow: ArrowRight, plus: Plus }
 
 function Icon({ name }: { name: IconName }) {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{iconPaths[name]}</svg>
+  const Glyph = icons[name]
+  return <Glyph aria-hidden="true" strokeWidth={1.7} />
 }
 
 export function Layout({ children }: { children?: ReactNode }) {
@@ -79,11 +74,24 @@ function CategoryIcon({ category }: { category: string }) {
   return Glyph ? <Glyph aria-hidden="true" strokeWidth={1.25} /> : <Icon name="box" />
 }
 
+const demoPhotos: Record<string, string> = {
+  '20000000-0000-4000-8000-000000000001': '/demo/earbuds.webp',
+  '20000000-0000-4000-8000-000000000002': '/demo/keys.webp',
+  '20000000-0000-4000-8000-000000000003': '/demo/tote.webp',
+  '20000000-0000-4000-8000-000000000004': '/demo/scarf.webp',
+}
+
+function listingPhoto(item: Listing, index = 0) {
+  const stored = item.photos[index]
+  return stored ? photoUrl(stored.path) : item.is_demo ? demoPhotos[item.id] : undefined
+}
+
 function ItemCards({ items, categories }: { items: Listing[]; categories: Category[] }) {
-  return <div className="fl-grid">{items.map(item => (
-    <Link className="fl-card" key={item.id} to={`/items/${item.id}`}>
+  return <div className="fl-grid">{items.map(item => {
+    const photo = listingPhoto(item)
+    return <Link className="fl-card" key={item.id} to={`/items/${item.id}`}>
       <div className="fl-card-image">
-        {item.photos[0] ? <img src={photoUrl(item.photos[0].path)} alt="" loading="lazy" /> : <CategoryIcon category={item.category_id} />}
+        {photo ? <img src={photo} alt="" loading="lazy" /> : <CategoryIcon category={item.category_id} />}
         <Status item={item} />
       </div>
       <div className="fl-card-body">
@@ -91,9 +99,10 @@ function ItemCards({ items, categories }: { items: Listing[]; categories: Catego
         <h3>{item.title}</h3>
         <p><Icon name="pin" /> {item.location}</p>
         <time dateTime={item.found_on}>{formatDate(item.found_on)}</time>
+        {item.tags?.length > 0 && <div className="fl-tags">{item.tags.slice(0, 3).map((tag, index) => <span key={`${tag}-${index}`}>{tag}</span>)}</div>}
       </div>
     </Link>
-  ))}</div>
+  })}</div>
 }
 
 export function Home() {
@@ -189,13 +198,25 @@ function ItemDetailContent({ id }: { id?: string }) {
     load().catch(failure => { if (active) setError(errorMessage(failure, 'Could not load the item.')) }).finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [id])
+  useEffect(() => {
+    if (item) document.title = item.title + ' | Foundly'
+  }, [item])
+  useEffect(() => {
+    if (!id) return
+    const channel = supabase.channel(`public-item-${id}`)
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'items', filter: `id=eq.${id}` }, ({ new: next }) => {
+        setItem(current => current ? { ...current, status: (next as Item).status } : current)
+      }).subscribe()
+    return () => { void supabase.removeChannel(channel) }
+  }, [id])
+  const photoSrc = item ? listingPhoto(item, photo) : undefined
   return <section className="fl-wrap fl-page">
     <Link className="fl-text-link fl-back" to="/browse">← Browse items</Link>
     {loading ? <p role="status">Loading item…</p> : error ? <p role="alert" className="fl-error">{error}</p> : !item ? <div className="fl-empty"><h1>Item not found</h1><p>This listing may have been removed.</p></div> : <>
       {location.state?.published && <p className="fl-success" role="status">Your item has been published.</p>}
       <div className="fl-detail">
         <div>
-          <div className="fl-detail-photo">{item.photos[photo] ? <img src={photoUrl(item.photos[photo].path)} alt={`${item.title}, photo ${photo + 1}`} /> : <CategoryIcon category={item.category_id} />}</div>
+          <div className="fl-detail-photo">{photoSrc ? <img src={photoSrc} alt={`${item.title}, photo ${photo + 1}`} /> : <CategoryIcon category={item.category_id} />}</div>
           {item.photos.length > 1 && <div className="fl-thumbs" aria-label="Listing photos">{item.photos.map((entry, index) => <button key={entry.id} type="button" aria-label={`Show photo ${index + 1}`} aria-pressed={index === photo} onClick={() => setPhoto(index)}><img src={photoUrl(entry.path)} alt="" /></button>)}</div>}
         </div>
         <div className="fl-detail-info">
@@ -205,7 +226,7 @@ function ItemDetailContent({ id }: { id?: string }) {
           <dl className="fl-facts"><div><dt>Found near</dt><dd>{item.location}</dd></div><div><dt>Date found</dt><dd><time dateTime={item.found_on}>{formatDate(item.found_on)}</time></dd></div></dl>
           <h2>About this item</h2><p className="fl-description">{item.description}</p>
           {item.tags?.length > 0 && <div className="fl-tags">{item.tags.map((tag, index) => <span key={`${tag}-${index}`}>{tag}</span>)}</div>}
-          <div className="fl-claim"><ClaimForm itemId={item.id} finderId={item.finder_id} status={item.status} /><ClaimSignIn item={item} /></div>
+          <div className="fl-claim">{item.is_demo ? <p className="muted">This example is for browsing only.</p> : <><ClaimForm itemId={item.id} finderId={item.finder_id} status={item.status} /><ClaimSignIn item={item} /></>}</div>
         </div>
       </div>
     </>}

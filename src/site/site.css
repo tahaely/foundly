@@ -146,3 +146,7 @@
 @media (prefers-reduced-motion: reduce) {
   .fl-card { transition: none; }
 }
+
+.fl-profile summary { cursor: pointer; font-weight: 650; }
+.fl-profile form { margin-block-start: 1rem; }
+.fl-profile-actions { display: flex; flex-wrap: wrap; gap: .5rem; }

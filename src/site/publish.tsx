@@ -55,7 +55,9 @@ function PublishForm({ userId }: { userId: string }) {
     setError('')
     const accepted = selected.filter(file => formats.some(format => file.type === `image/${format}`) && file.size > 0 && file.size <= 5 * 1024 * 1024)
     if (accepted.length !== selected.length) setError('Use JPEG, PNG, WebP, GIF, or AVIF photos up to 5 MB each.')
-    setPhotos(current => [...current, ...accepted])
+    const available = 5 - photos.length
+    if (accepted.length > available) setError('You can add up to five photos.')
+    setPhotos(current => [...current, ...accepted.slice(0, available)])
   }
 
   const assistantPhoto = photos.find(file =>
@@ -142,7 +144,7 @@ function PublishForm({ userId }: { userId: string }) {
     <form className="fl-form fl-publish-form" onSubmit={submit}>
       <fieldset className="fl-form fl-panel" disabled={working !== null}>
         <div><h2>Item photos</h2><p>Photos are public. Keep identifying marks and personal information out of the frame.</p></div>
-        <label className="fl-upload"><Camera aria-hidden="true" /><strong>Add photos</strong><span>JPEG, PNG, WebP, GIF, or AVIF · up to 5 MB each</span><input type="file" aria-label="Add item photos" multiple accept={formats.map(format => `image/${format}`).join(',')} onChange={addPhotos} /></label>
+        <label className="fl-upload"><Camera aria-hidden="true" /><strong>Add photos</strong><span>Up to five photos, 5 MB each</span><input type="file" aria-label="Add item photos" multiple accept={formats.map(format => `image/${format}`).join(',')} onChange={addPhotos} /></label>
         {photos.length > 0 && <div className="fl-upload-previews">{photos.map((file, index) => <div key={`${file.name}-${index}`}><PhotoPreview file={file} /><button type="button" aria-label={`Remove ${file.name}`} onClick={() => setPhotos(current => current.filter((_, position) => position !== index))}><X aria-hidden="true" size={16} /></button></div>)}</div>}
         <button type="button" className="fl-button fl-ai-button" disabled={!assistantPhoto || loadingCategories} onClick={assist}><Sparkles size={17} aria-hidden="true" />{working === 'assist' ? 'Generating suggestions…' : 'Draft with AI'}</button>
         {photos.length > 0 && !assistantPhoto && <small>AI drafting needs a JPEG, PNG, or WebP photo up to 4 MB.</small>}
@@ -157,7 +159,7 @@ function PublishForm({ userId }: { userId: string }) {
           <label>Date found<input required type="date" name="found_on" defaultValue={today} max={today} /></label>
         </div>
         {categoryError && <p className="fl-error" role="alert">{categoryError}</p>}
-        <label>Location<input required name="location" placeholder="e.g. Central Library" /></label>
+        <label>Approximate location<input required name="location" maxLength={160} placeholder="e.g. Central Library" /><small>Use a neighborhood or landmark. Leave out personal addresses.</small></label>
         <label>Tags <small>Optional, separated by commas</small><input value={draft.tags} onChange={event => setDraft({ ...draft, tags: event.target.value })} placeholder="e.g. blue, backpack" /></label>
       </fieldset>
       <fieldset className="fl-form fl-panel" disabled={working !== null}>

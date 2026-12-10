@@ -3,6 +3,7 @@ import { useEffect, useId, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { supabase, useAuth } from '../lib'
+import { ProfileControls } from '../site/profile'
 import './claims.css'
 
 type Claim = {
@@ -231,6 +232,7 @@ export function Dashboard() {
   return (
     <section className="container stack claims-page">
       <h1>Claims dashboard</h1>
+      <ProfileControls key={user.id} userId={user.id} />
       {error && <LoadError error={error} reload={reload} />}
       {!data && !error && <p role="status">Loading claims…</p>}
       {data && (
