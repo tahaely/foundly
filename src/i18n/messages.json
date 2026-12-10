@@ -1030,5 +1030,41 @@
   "Private claims are visible only to the finder and claimant.": [
     "Seules la personne qui a trouvé l’objet et celle qui le réclame voient la demande.",
     "لا يرى المطالبة الخاصة إلا مقدّمها ومن عثر على الغرض."
+  ],
+  "Continue as guest": [
+    "Continuer en tant qu’invité",
+    "المتابعة كضيف"
+  ],
+  "No email or password needed. Your guest session stays in this browser.": [
+    "Aucun e-mail ni mot de passe requis. Votre session invitée reste dans ce navigateur.",
+    "لا حاجة إلى بريد إلكتروني أو كلمة مرور. تبقى جلسة الضيف في هذا المتصفح."
+  ],
+  "Foundly guest": [
+    "Invité Foundly",
+    "ضيف Foundly"
+  ],
+  "Could not start a guest session. Try again or sign in.": [
+    "Impossible de démarrer une session invitée. Réessayez ou connectez-vous.",
+    "تعذّر بدء جلسة ضيف. حاول مجددًا أو سجّل الدخول."
+  ],
+  "Guest session": [
+    "Session invitée",
+    "جلسة ضيف"
+  ],
+  "Your listings and private conversations are tied to this browser session.": [
+    "Vos annonces et conversations privées sont liées à cette session du navigateur.",
+    "إعلاناتك ومحادثاتك الخاصة مرتبطة بجلسة هذا المتصفح."
+  ],
+  "End guest session": [
+    "Quitter la session invitée",
+    "إنهاء جلسة الضيف"
+  ],
+  "Ending this guest session will remove your access to its listings and conversations. Continue?": [
+    "Quitter cette session invitée vous fera perdre l’accès à ses annonces et conversations. Continuer ?",
+    "سيؤدي إنهاء جلسة الضيف إلى فقدان الوصول إلى إعلاناتها ومحادثاتها. هل تريد المتابعة؟"
+  ],
+  "AI suggestions require an account. You can publish manually as a guest.": [
+    "Les suggestions IA nécessitent un compte. Les invités peuvent publier manuellement.",
+    "تتطلّب اقتراحات الذكاء الاصطناعي حسابًا. يمكنك النشر يدويًا كضيف."
   ]
 }

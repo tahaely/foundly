@@ -3,7 +3,7 @@
 :root {
   color: #0f172a;
   background: #f8fafc;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: "Manrope Variable", "Noto Sans Arabic Variable", ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;
   --ink: #0f172a;
   --text: #0f172a;
@@ -15,6 +15,7 @@
   --background: #f8fafc;
   --border: #e2e8f0;
 }
+:root[dir=rtl] { font-family: "Noto Sans Arabic Variable", "Manrope Variable", ui-sans-serif, system-ui, sans-serif; }
 body { margin: 0; min-width: 320px; }
 h1 { font-size: clamp(2rem, 6vw, 4rem); font-weight: 750; line-height: 1.08; }
 h2 { font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 700; }

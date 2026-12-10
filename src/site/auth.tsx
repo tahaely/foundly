@@ -2,7 +2,7 @@ import { useI18n } from '../i18n'
 import { errorLabel } from '../i18n/config'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, NavLink, useLocation } from 'react-router'
-import { Eye, EyeOff } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, UserRound } from 'lucide-react'
 import { supabase, useAuth } from '../lib'
 import { errorMessage } from './data'
 
@@ -16,7 +16,8 @@ export function AuthPage() {
 function AccountForm({ registration, destination }: { registration: boolean; destination: string }) {
   const { t } = useI18n()
   const { user, loading } = useAuth()
-  const [busy, setBusy] = useState(false)
+  const [busy, setBusy] = useState<'account' | 'guest' | null>(null)
+  const [guestError, setGuestError] = useState('')
   const [error, setError] = useState('')
   const [confirmation, setConfirmation] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -32,8 +33,9 @@ function AccountForm({ registration, destination }: { registration: boolean; des
       setError('Enter your display name.')
       return
     }
-    setBusy(true)
+    setBusy('account')
     setError('')
+    setGuestError('')
     try {
       if (registration) {
         const { data, error: failure } = await supabase.auth.signUp({
@@ -49,7 +51,24 @@ function AccountForm({ registration, destination }: { registration: boolean; des
     } catch (failure) {
       setError(errorMessage(failure, 'Could not continue. Please try again.'))
     } finally {
-      setBusy(false)
+      setBusy(null)
+    }
+  }
+
+  async function continueAsGuest() {
+    if (busy || loading) return
+    setBusy('guest')
+    setError('')
+    setGuestError('')
+    try {
+      const { error: failure } = await supabase.auth.signInAnonymously({
+        options: { data: { display_name: t('Foundly guest') } },
+      })
+      if (failure) throw failure
+    } catch {
+      setGuestError('Could not start a guest session. Try again or sign in.')
+    } finally {
+      setBusy(null)
     }
   }
 
@@ -61,6 +80,16 @@ function AccountForm({ registration, destination }: { registration: boolean; des
       <h1>{confirmation ? t("Check your inbox") : registration ? t("Create an account") : t("Welcome back")}</h1>
       <p>{confirmation ? t('We sent a confirmation link to {email}. Open it to finish creating your account.', { email: confirmation }) : registration ? t("Join the community to post a found item or claim something you lost.") : t("Log in to manage your listings and claims.")}</p>
     </div>
+    {!confirmation && <div className="fl-guest-card">
+      <span className="fl-guest-icon"><UserRound aria-hidden="true" /></span>
+      <div>
+        <button type="button" className="fl-text-link" onClick={() => void continueAsGuest()} disabled={loading || Boolean(busy)}>
+          {busy === 'guest' ? t('Please wait…') : t('Continue as guest')} <ArrowRight className="fl-directional" aria-hidden="true" />
+        </button>
+        <p>{t('No email or password needed. Your guest session stays in this browser.')}</p>
+        {guestError && <p className="fl-error" role="alert">{t(guestError)}</p>}
+      </div>
+    </div>}
     {!confirmation && <nav className="fl-auth-switch" aria-label={t("Account access")}>
       <NavLink to="/login" state={{ from: destination }}>{t("Sign in")}</NavLink>
       <NavLink to="/register" state={{ from: destination }}>{t("Create account")}</NavLink>
@@ -73,7 +102,7 @@ function AccountForm({ registration, destination }: { registration: boolean; des
         <button type="button" aria-label={showPassword ? t("Hide password") : t("Show password")} onClick={() => setShowPassword(value => !value)}>{showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}</button>
       </span></label>
       {error && <p className="fl-error" role="alert">{t(errorLabel(error, "Could not continue. Please try again."))}</p>}
-      <button type="submit" className="fl-button fl-primary" disabled={loading || busy}>{busy ? t("Please wait…") : registration ? t("Create account") : t("Log in")}</button>
+      <button type="submit" className="fl-button fl-primary" disabled={loading || Boolean(busy)}>{busy === 'account' ? t("Please wait…") : registration ? t("Create account") : t("Log in")}</button>
     </form>}
     {confirmation && <Link to="/login" state={{ from: destination }} className="fl-text-link">{t("Back to sign in")}</Link>}
   </div></section>

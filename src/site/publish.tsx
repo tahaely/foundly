@@ -25,10 +25,10 @@ export function Publish() {
   const { user, loading } = useAuth()
   if (loading) return <p className="fl-wrap fl-page" role="status">{t("Checking your session…")}</p>
   if (!user) return <Navigate to="/login" state={{ from: '/publish' }} replace />
-  return <PublishForm key={user.id} userId={user.id} />
+  return <PublishForm key={user.id} userId={user.id} guest={Boolean(user.is_anonymous)} />
 }
 
-function PublishForm({ userId }: { userId: string }) {
+function PublishForm({ userId, guest }: { userId: string; guest: boolean }) {
   const { t } = useI18n()
   const navigate = useNavigate()
   const [draft, setDraft] = useState<DraftFields>({ title: '', description: '', category: '', tags: '' })
@@ -69,7 +69,7 @@ function PublishForm({ userId }: { userId: string }) {
   )
 
   async function assist() {
-    if (working || !assistantPhoto) return
+    if (working || guest || !assistantPhoto) return
     setWorking('assist')
     setFeedback('')
     setError('')
@@ -150,7 +150,7 @@ function PublishForm({ userId }: { userId: string }) {
         <div><h2>{t("Item photos")}</h2><p>{t("Photos are public. Keep identifying marks and personal information out of the frame.")}</p></div>
         <label className="fl-upload"><Camera aria-hidden="true" /><strong>{t("Add photos")}</strong><span>{t("Up to five photos, 5 MB each")}</span><input type="file" aria-label={t("Add item photos")} multiple accept={formats.map(format => `image/${format}`).join(',')} onChange={addPhotos} /></label>
         {photos.length > 0 && <div className="fl-upload-previews">{photos.map((file, index) => <div key={`${file.name}-${index}`}><PhotoPreview file={file} /><button type="button" aria-label={t("Remove {name}", { name: file.name })} onClick={() => setPhotos(current => current.filter((_, position) => position !== index))}><X aria-hidden="true" size={16} /></button></div>)}</div>}
-        <div className="fl-ai-assistant"><div><strong>{t("AI listing assistant")}</strong><p>{t("Generate editable suggestions from an item photo.")}</p></div><button type="button" className="fl-button fl-ai-button" disabled={!assistantPhoto || loadingCategories} onClick={assist}><Sparkles size={17} aria-hidden="true" />{working === 'assist' ? t("Generating suggestions…") : t("Generate details with AI")}</button></div>
+        <div className="fl-ai-assistant"><div><strong>{t("AI listing assistant")}</strong><p>{t(guest ? "AI suggestions require an account. You can publish manually as a guest." : "Generate editable suggestions from an item photo.")}</p></div><button type="button" className="fl-button fl-ai-button" disabled={guest || !assistantPhoto || loadingCategories} onClick={assist}><Sparkles size={17} aria-hidden="true" />{working === 'assist' ? t("Generating suggestions…") : t("Generate details with AI")}</button></div>
         {photos.length > 0 && !assistantPhoto && <small>{t("AI drafting needs a JPEG, PNG, or WebP photo up to 4 MB.")}</small>}
         {feedback && <p className="fl-success" role="status">{t(feedback)}</p>}
       </fieldset>

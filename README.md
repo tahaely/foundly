@@ -19,7 +19,7 @@ Search recognizes English and French stems and language-neutral tokens for Arabi
 - Submit ownership evidence, compare claims, and chat privately with the finder in Realtime.
 - Accept a single claim, reject competing claims, and mark the item returned.
 - Follow claim and message activity through persistent in-app notifications.
-- Sign up, log in, and update your display name. Demo listings use generated photos and are for browsing only.
+- Continue as a guest, or create an account and sign in. Guest access is tied to that browser session. You can update your display name. Demo listings use generated photos and are for browsing only.
 
 ## Architecture
 

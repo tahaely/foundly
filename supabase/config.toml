@@ -12,6 +12,7 @@ file_size_limit = "5MiB"
 enabled = true
 
 [auth]
+enable_anonymous_sign_ins = true
 site_url = "https://foundly-tau.vercel.app"
 additional_redirect_urls = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
