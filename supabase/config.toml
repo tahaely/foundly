@@ -1,0 +1,26 @@
+project_id = "foundly"
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+
+[realtime]
+enabled = true
+
+[auth]
+site_url = "https://foundly-tau.vercel.app"
+additional_redirect_urls = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+max_frequency = "1m"
+otp_length = 8
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
