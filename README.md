@@ -84,7 +84,7 @@ The current production release was deployed with the Vercel CLI. To enable deplo
 
 ## Verification
 
-The hosted smoke test verified account registration and login, photo upload and Storage write restrictions, public search, private claim evidence, private Realtime chat and notifications, exclusive claim acceptance, finder-only return, and unrelated-account row isolation. The release test used synthetic accounts and removed its data afterward.
+The hosted smoke test verified account registration and login, photo upload and Storage write restrictions, public search, private claim evidence, private Realtime chat and notifications, exclusive claim acceptance, finder-only return, and unrelated-account row isolation. The release tests used synthetic accounts and removed their data afterward. Set `FOUNDLY_GUEST_MODE=1` to exercise the same workflow with three guest identities.
 
 ## Known limitations
 

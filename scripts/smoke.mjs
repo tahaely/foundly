@@ -21,6 +21,13 @@ function ok({ data, error }) {
 }
 
 async function account(api, role) {
+  if (process.env.FOUNDLY_GUEST_MODE === '1') {
+    const guest = ok(await api.auth.signInAnonymously({
+      options: { data: { display_name: `Foundly guest ${role}`, foundly_smoke_run: nonce } },
+    }))
+    assert(guest.session && guest.user?.is_anonymous, 'Guest sign-in must create an anonymous session')
+    return guest.user.id
+  }
   const email = process.env[`FOUNDLY_${role.toUpperCase()}_EMAIL`] ?? `foundly-${role}-${nonce}@example.com`
   const supplied = process.env[`FOUNDLY_${role.toUpperCase()}_PASSWORD`]
   const credentials = { email, password: supplied ?? password }
@@ -76,7 +83,8 @@ const results = ok(await anon.rpc('search_items', {
 }))
 assert(results.some(row => row.id === item))
 assert(results.every(row => !Object.hasOwn(row, 'details')))
-console.log('PASS registration, login, upload authorization, public storage, publishing, and full-text search')
+const authMode = process.env.FOUNDLY_GUEST_MODE === '1' ? 'guest sign-in' : 'registration and login'
+console.log(`PASS ${authMode}, upload authorization, public storage, publishing, and full-text search`)
 
 const claimPayload = {
   p_item_id: item,
