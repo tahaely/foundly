@@ -4,6 +4,8 @@ Foundly helps people recover lost belongings. Finders post a public listing with
 
 [Live demo](https://foundly-tau.vercel.app) · [Public source](https://github.com/tahaely/foundly)
 
+![Foundly homepage with its search form and three labeled example listings](docs/foundly-home.webp)
+
 ## Main features
 
 - Search and filter the public catalog by keyword, category, location, and status.
