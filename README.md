@@ -6,6 +6,12 @@ Foundly helps people recover lost belongings. Finders post a public listing with
 
 ![Foundly homepage with its search form and three labeled example listings](docs/foundly-home.webp)
 
+## Languages
+
+Foundly supports English, French, and Arabic. The language menu saves your preference, and Arabic mirrors the interface right-to-left. Visit the [French homepage](https://foundly-tau.vercel.app/fr/) or the [Arabic homepage](https://foundly-tau.vercel.app/ar/) to share a link with localized metadata.
+
+Search recognizes English and French stems and language-neutral tokens for Arabic. Listings, claims, and messages remain in the language their authors used.
+
 ## Main features
 
 - Search and filter the public catalog by keyword, category, location, and status.

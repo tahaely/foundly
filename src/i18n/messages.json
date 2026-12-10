@@ -1,0 +1,1034 @@
+{
+  "English": [
+    "Français",
+    "العربية"
+  ],
+  "Language": [
+    "Langue",
+    "اللغة"
+  ],
+  "Checking your session…": [
+    "Vérification de votre session…",
+    "جارٍ التحقق من جلستك…"
+  ],
+  "Browse found items": [
+    "Parcourir les objets trouvés",
+    "تصفّح المعثورات"
+  ],
+  "Report a found item": [
+    "Signaler un objet trouvé",
+    "الإبلاغ عن غرض عُثر عليه"
+  ],
+  "Log in": [
+    "Se connecter",
+    "تسجيل الدخول"
+  ],
+  "Create an account": [
+    "Créer un compte",
+    "إنشاء حساب"
+  ],
+  "Claim management": [
+    "Gestion des demandes",
+    "إدارة مطالبات الملكية"
+  ],
+  "Messages": [
+    "Messages",
+    "الرسائل"
+  ],
+  "Profile and notifications": [
+    "Profil et notifications",
+    "الملف الشخصي والإشعارات"
+  ],
+  "Found item": [
+    "Objet trouvé",
+    "غرض عُثر عليه"
+  ],
+  "Ownership claim": [
+    "Demande de restitution",
+    "مطالبة بالملكية"
+  ],
+  "Bring it home": [
+    "Retrouvons vos objets",
+    "لنُعد الأغراض إلى أصحابها"
+  ],
+  "Foundly — Bring it home": [
+    "Foundly — Retrouvons vos objets",
+    "Foundly — لنُعد الأغراض إلى أصحابها"
+  ],
+  "Backend setup is in progress. Listings and accounts are temporarily unavailable.": [
+    "Les annonces et les comptes sont temporairement indisponibles.",
+    "الإعلانات والحسابات غير متاحة مؤقتًا."
+  ],
+  "Page not found": [
+    "Page introuvable",
+    "الصفحة غير موجودة"
+  ],
+  "Enter your display name.": [
+    "Saisissez votre nom affiché.",
+    "أدخل اسم العرض."
+  ],
+  "Could not continue. Please try again.": [
+    "Impossible de continuer. Réessayez.",
+    "تعذرت المتابعة. حاول مجددًا."
+  ],
+  "Foundly account": [
+    "Compte Foundly",
+    "حساب Foundly"
+  ],
+  "Check your inbox": [
+    "Consultez votre boîte de réception",
+    "تحقق من بريدك الوارد"
+  ],
+  "Welcome back": [
+    "Bon retour",
+    "مرحبًا بعودتك"
+  ],
+  "We sent a confirmation link to {email}. Open it to finish creating your account.": [
+    "Un lien de confirmation a été envoyé à {email}. Ouvrez-le pour finaliser la création de votre compte.",
+    "أرسلنا رابط تأكيد إلى {email}. افتحه لإكمال إنشاء حسابك."
+  ],
+  "Join the community to post a found item or claim something you lost.": [
+    "Rejoignez la communauté pour signaler un objet trouvé ou réclamer un objet perdu.",
+    "انضم إلى المجتمع للإبلاغ عن غرض عثرت عليه أو المطالبة بغرض فقدته."
+  ],
+  "Log in to manage your listings and claims.": [
+    "Connectez-vous pour gérer vos annonces et vos demandes.",
+    "سجّل الدخول لإدارة إعلاناتك ومطالباتك."
+  ],
+  "Account access": [
+    "Accès au compte",
+    "الدخول إلى الحساب"
+  ],
+  "Sign in": [
+    "Se connecter",
+    "تسجيل الدخول"
+  ],
+  "Create account": [
+    "Créer un compte",
+    "إنشاء حساب"
+  ],
+  "Display name": [
+    "Nom affiché",
+    "اسم العرض"
+  ],
+  "Email": [
+    "Adresse e-mail",
+    "البريد الإلكتروني"
+  ],
+  "Password": [
+    "Mot de passe",
+    "كلمة المرور"
+  ],
+  "Hide password": [
+    "Masquer le mot de passe",
+    "إخفاء كلمة المرور"
+  ],
+  "Show password": [
+    "Afficher le mot de passe",
+    "إظهار كلمة المرور"
+  ],
+  "Please wait…": [
+    "Veuillez patienter…",
+    "يُرجى الانتظار…"
+  ],
+  "Back to sign in": [
+    "Retour à la connexion",
+    "العودة لتسجيل الدخول"
+  ],
+  "Skip to content": [
+    "Aller au contenu",
+    "انتقل إلى المحتوى"
+  ],
+  "Main navigation": [
+    "Navigation principale",
+    "التنقّل الرئيسي"
+  ],
+  "Explore": [
+    "Explorer",
+    "استكشاف"
+  ],
+  "Claims": [
+    "Demandes",
+    "المطالبات"
+  ],
+  "Profile": [
+    "Profil",
+    "الملف الشخصي"
+  ],
+  "Report found item": [
+    "Signaler un objet",
+    "الإبلاغ عن غرض"
+  ],
+  "Mobile navigation": [
+    "Navigation mobile",
+    "التنقّل على الهاتف"
+  ],
+  "Home": [
+    "Accueil",
+    "الرئيسية"
+  ],
+  "Report": [
+    "Signaler",
+    "إبلاغ"
+  ],
+  "A community lost and found.": [
+    "Les objets trouvés de votre communauté.",
+    "منصة مجتمعية للمفقودات والمعثورات."
+  ],
+  "Browse items": [
+    "Voir les objets",
+    "تصفّح الأغراض"
+  ],
+  "Could not load listings.": [
+    "Impossible de charger les annonces.",
+    "تعذّر تحميل الإعلانات."
+  ],
+  "Demo listing": [
+    "Annonce de démonstration",
+    "إعلان تجريبي"
+  ],
+  "Private ownership verification": [
+    "Vérification confidentielle de la propriété",
+    "تحقّق خاص من الملكية"
+  ],
+  "Lost something?": [
+    "Vous avez perdu un objet ?",
+    "هل فقدت غرضًا؟"
+  ],
+  "Let’s bring it home.": [
+    "Retrouvons-le ensemble.",
+    "لنعثر عليه معًا."
+  ],
+  "A community helping lost belongings find their way back to their rightful owners.": [
+    "Une communauté qui aide à rendre les objets perdus à leurs propriétaires.",
+    "مجتمع يساعد في إعادة الأغراض المفقودة إلى أصحابها."
+  ],
+  "Search found items": [
+    "Rechercher des objets trouvés",
+    "ابحث في المعثورات"
+  ],
+  "What are you looking for?": [
+    "Que recherchez-vous ?",
+    "عمّ تبحث؟"
+  ],
+  "Location filter": [
+    "Filtrer par lieu",
+    "التصفية حسب الموقع"
+  ],
+  "All neighborhoods": [
+    "Tous les quartiers",
+    "جميع الأحياء"
+  ],
+  "Search": [
+    "Rechercher",
+    "بحث"
+  ],
+  "Found something nearby?": [
+    "Vous avez trouvé un objet près de chez vous ?",
+    "هل عثرت على غرض بالقرب منك؟"
+  ],
+  "Keys and a green key fob resting on a wooden bench": [
+    "Des clés et un porte-clés vert posés sur un banc en bois",
+    "مفاتيح وحاملة خضراء على مقعد خشبي"
+  ],
+  "Browse by category": [
+    "Parcourir par catégorie",
+    "تصفّح حسب الفئة"
+  ],
+  "View all items": [
+    "Voir tous les objets",
+    "عرض جميع الأغراض"
+  ],
+  "Community listings": [
+    "Annonces de la communauté",
+    "إعلانات المجتمع"
+  ],
+  "Recently found": [
+    "Trouvés récemment",
+    "عُثر عليها مؤخرًا"
+  ],
+  "Browse all": [
+    "Tout parcourir",
+    "تصفّح الكل"
+  ],
+  "Loading listings…": [
+    "Chargement des annonces…",
+    "جارٍ تحميل الإعلانات…"
+  ],
+  "No items have been posted yet.": [
+    "Aucun objet n’a encore été publié.",
+    "لم تُنشر أي معثورات بعد."
+  ],
+  "Post a found item": [
+    "Publier un objet trouvé",
+    "انشر غرضًا عثرت عليه"
+  ],
+  "How Foundly works": [
+    "Comment fonctionne Foundly",
+    "كيف يعمل Foundly"
+  ],
+  "Find or report an item": [
+    "Rechercher ou signaler un objet",
+    "ابحث عن غرض أو أبلغ عنه"
+  ],
+  "Search by keyword or neighborhood, or post a found item.": [
+    "Recherchez par mot-clé ou quartier, ou signalez un objet trouvé.",
+    "ابحث بكلمة مفتاحية أو باسم الحي، أو أبلغ عن غرض عثرت عليه."
+  ],
+  "Verify ownership privately": [
+    "Vérifier la propriété en privé",
+    "أثبت الملكية بشكل خاص"
+  ],
+  "Share identifying details with the finder through a private claim.": [
+    "Transmettez les détails à la personne qui a trouvé l’objet via une demande privée.",
+    "شارك تفاصيل التعرف على الغرض مع من عثر عليه عبر مطالبة خاصة."
+  ],
+  "Arrange the return": [
+    "Organiser la restitution",
+    "نسّق استلام الغرض"
+  ],
+  "Coordinate the handoff in your private conversation.": [
+    "Organisez la remise dans votre conversation privée.",
+    "نسّق موعد التسليم في محادثتك الخاصة."
+  ],
+  "Explore found items": [
+    "Explorer les objets trouvés",
+    "استكشف المعثورات"
+  ],
+  "Search by name or narrow the results by category and location.": [
+    "Recherchez par nom ou filtrez les résultats par catégorie et lieu.",
+    "ابحث بالاسم أو صفِّ النتائج حسب الفئة والموقع."
+  ],
+  "Listing filters": [
+    "Filtres des annonces",
+    "عوامل تصفية الإعلانات"
+  ],
+  "Filters": [
+    "Filtres",
+    "عوامل التصفية"
+  ],
+  "What did you lose?": [
+    "Qu’avez-vous perdu ?",
+    "ماذا فقدت؟"
+  ],
+  "Category": [
+    "Catégorie",
+    "الفئة"
+  ],
+  "All categories": [
+    "Toutes les catégories",
+    "جميع الفئات"
+  ],
+  "Location": [
+    "Lieu",
+    "الموقع"
+  ],
+  "Area or landmark": [
+    "Quartier ou point de repère",
+    "حي أو معلم"
+  ],
+  "Status": [
+    "Statut",
+    "الحالة"
+  ],
+  "All statuses": [
+    "Tous les statuts",
+    "جميع الحالات"
+  ],
+  "Available": [
+    "Disponible",
+    "متاح"
+  ],
+  "Claimed": [
+    "Demande acceptée",
+    "قُبلت مطالبة"
+  ],
+  "Returned": [
+    "Restitué",
+    "أُعيد"
+  ],
+  "Pending": [
+    "En attente",
+    "قيد الانتظار"
+  ],
+  "Accepted": [
+    "Acceptée",
+    "مقبولة"
+  ],
+  "Rejected": [
+    "Refusée",
+    "مرفوضة"
+  ],
+  "Closed": [
+    "Clôturée",
+    "مغلقة"
+  ],
+  "Searching…": [
+    "Recherche en cours…",
+    "جارٍ البحث…"
+  ],
+  "Clear filters": [
+    "Effacer les filtres",
+    "مسح عوامل التصفية"
+  ],
+  "No items found": [
+    "Aucun objet trouvé",
+    "لا توجد نتائج"
+  ],
+  "Try another search or clear your filters.": [
+    "Essayez une autre recherche ou effacez les filtres.",
+    "جرّب بحثًا آخر أو امسح عوامل التصفية."
+  ],
+  "Could not load the item.": [
+    "Impossible de charger l’objet.",
+    "تعذّر تحميل الغرض."
+  ],
+  "Verify your ownership": [
+    "Prouver que l’objet vous appartient",
+    "أثبت ملكيتك للغرض"
+  ],
+  "Back to item": [
+    "Retour à l’objet",
+    "العودة إلى الغرض"
+  ],
+  "Loading item…": [
+    "Chargement de l’objet…",
+    "جارٍ تحميل الغرض…"
+  ],
+  "Item not found": [
+    "Objet introuvable",
+    "الغرض غير موجود"
+  ],
+  "This listing may have been removed.": [
+    "Cette annonce a peut-être été supprimée.",
+    "ربما حُذف هذا الإعلان."
+  ],
+  "Your evidence goes directly to the finder.": [
+    "Les justificatifs sont transmis à la personne qui a trouvé l’objet.",
+    "تصل أدلتك مباشرة إلى من عثر على الغرض."
+  ],
+  "This item is unavailable for claims.": [
+    "Cet objet ne peut plus faire l’objet d’une demande.",
+    "هذا الغرض غير متاح للمطالبة."
+  ],
+  "Your item has been published.": [
+    "Votre annonce a été publiée.",
+    "تم نشر إعلانك."
+  ],
+  "Listing photos": [
+    "Photos de l’annonce",
+    "صور الإعلان"
+  ],
+  "Found near": [
+    "Trouvé près de",
+    "عُثر عليه بالقرب من"
+  ],
+  "Date found": [
+    "Date de découverte",
+    "تاريخ العثور"
+  ],
+  "About this item": [
+    "À propos de cet objet",
+    "عن هذا الغرض"
+  ],
+  "This example is for browsing only.": [
+    "Cette annonce est uniquement un exemple.",
+    "هذا مثال للتصفّح فقط."
+  ],
+  "Think this belongs to you?": [
+    "Vous pensez que cet objet vous appartient ?",
+    "هل تعتقد أن هذا الغرض لك؟"
+  ],
+  "Verify details privately with the person who found it.": [
+    "Vérifiez les détails en privé avec la personne qui l’a trouvé.",
+    "تحقّق من التفاصيل بشكل خاص مع من عثر عليه."
+  ],
+  "Verify ownership": [
+    "Vérifier la propriété",
+    "التحقّق من الملكية"
+  ],
+  "Could not update your profile.": [
+    "Impossible de mettre à jour votre profil.",
+    "تعذّر تحديث ملفك الشخصي."
+  ],
+  "Could not log out.": [
+    "Impossible de vous déconnecter.",
+    "تعذّر تسجيل الخروج."
+  ],
+  "Account settings": [
+    "Paramètres du compte",
+    "إعدادات الحساب"
+  ],
+  "Save profile": [
+    "Enregistrer le profil",
+    "حفظ الملف الشخصي"
+  ],
+  "Log out": [
+    "Se déconnecter",
+    "تسجيل الخروج"
+  ],
+  "Profile updated.": [
+    "Profil mis à jour.",
+    "تم تحديث الملف الشخصي."
+  ],
+  "Could not load categories.": [
+    "Impossible de charger les catégories.",
+    "تعذّر تحميل الفئات."
+  ],
+  "Use JPEG, PNG, WebP, GIF, or AVIF photos up to 5 MB each.": [
+    "Utilisez des images JPEG, PNG, WebP, GIF ou AVIF de 5 Mo maximum chacune.",
+    "استخدم صور JPEG أو PNG أو WebP أو GIF أو AVIF بحجم لا يتجاوز 5 ميغابايت لكل صورة."
+  ],
+  "You can add up to five photos.": [
+    "Vous pouvez ajouter jusqu’à cinq photos.",
+    "يمكنك إضافة خمس صور كحد أقصى."
+  ],
+  "Draft suggestions added to empty fields. Review them before publishing.": [
+    "Les suggestions ont rempli les champs vides. Relisez-les avant de publier.",
+    "أُضيفت الاقتراحات إلى الحقول الفارغة. راجعها قبل النشر."
+  ],
+  "Could not generate suggestions. You can still write the listing yourself.": [
+    "Impossible de générer des suggestions. Vous pouvez rédiger l’annonce manuellement.",
+    "تعذّر إنشاء اقتراحات. يمكنك كتابة الإعلان يدويًا."
+  ],
+  "Enter a title, description, category, and location.": [
+    "Renseignez un titre, une description, une catégorie et un lieu.",
+    "أدخل العنوان والوصف والفئة والموقع."
+  ],
+  "Could not publish the item.": [
+    "Impossible de publier l’objet.",
+    "تعذّر نشر الإعلان."
+  ],
+  "Help someone find it": [
+    "Aidez quelqu’un à retrouver son objet",
+    "ساعد شخصًا على العثور على غرضه"
+  ],
+  "Add a photo and describe where you found it.": [
+    "Ajoutez une photo et indiquez où vous avez trouvé l’objet.",
+    "أضف صورة واذكر أين عثرت على الغرض."
+  ],
+  "Item photos": [
+    "Photos de l’objet",
+    "صور الغرض"
+  ],
+  "Photos are public. Keep identifying marks and personal information out of the frame.": [
+    "Les photos sont publiques. Évitez les signes distinctifs et les données personnelles dans le cadre.",
+    "الصور عامة. تجنّب إظهار العلامات المميزة والمعلومات الشخصية."
+  ],
+  "Add photos": [
+    "Ajouter des photos",
+    "إضافة صور"
+  ],
+  "Up to five photos, 5 MB each": [
+    "Jusqu’à cinq photos de 5 Mo chacune",
+    "خمس صور بحد أقصى، 5 ميغابايت لكل صورة"
+  ],
+  "Add item photos": [
+    "Ajouter des photos de l’objet",
+    "إضافة صور الغرض"
+  ],
+  "AI listing assistant": [
+    "Assistant IA pour les annonces",
+    "مساعد الذكاء الاصطناعي للإعلانات"
+  ],
+  "Generate editable suggestions from an item photo.": [
+    "Générez des suggestions modifiables à partir d’une photo.",
+    "أنشئ اقتراحات قابلة للتعديل من صورة الغرض."
+  ],
+  "Generating suggestions…": [
+    "Génération des suggestions…",
+    "جارٍ إنشاء الاقتراحات…"
+  ],
+  "Generate details with AI": [
+    "Générer les détails avec l’IA",
+    "إنشاء التفاصيل بالذكاء الاصطناعي"
+  ],
+  "AI drafting needs a JPEG, PNG, or WebP photo up to 4 MB.": [
+    "L’assistant nécessite une photo JPEG, PNG ou WebP de 4 Mo maximum.",
+    "يتطلّب المساعد صورة JPEG أو PNG أو WebP بحجم لا يتجاوز 4 ميغابايت."
+  ],
+  "Public listing": [
+    "Annonce publique",
+    "الإعلان العام"
+  ],
+  "Item title": [
+    "Titre de l’annonce",
+    "عنوان الإعلان"
+  ],
+  "e.g. Navy backpack": [
+    "Ex. : sac à dos bleu marine",
+    "مثال: حقيبة ظهر كحلية"
+  ],
+  "Description": [
+    "Description",
+    "الوصف"
+  ],
+  "Describe the item in a few words.": [
+    "Décrivez l’objet en quelques mots.",
+    "صِف الغرض بكلمات قليلة."
+  ],
+  "Loading categories…": [
+    "Chargement des catégories…",
+    "جارٍ تحميل الفئات…"
+  ],
+  "Choose a category": [
+    "Choisir une catégorie",
+    "اختر فئة"
+  ],
+  "Approximate location": [
+    "Lieu approximatif",
+    "الموقع التقريبي"
+  ],
+  "e.g. Central Library": [
+    "Ex. : bibliothèque centrale",
+    "مثال: المكتبة المركزية"
+  ],
+  "Use a neighborhood or landmark. Leave out personal addresses.": [
+    "Indiquez un quartier ou un repère. Évitez les adresses personnelles.",
+    "اذكر حيًا أو معلمًا. تجنّب ذكر العناوين الشخصية."
+  ],
+  "Tags": [
+    "Mots-clés",
+    "الوسوم"
+  ],
+  "Optional, separated by commas": [
+    "Facultatif, séparés par des virgules",
+    "اختيارية، افصل بينها بفواصل"
+  ],
+  "e.g. blue, backpack": [
+    "Ex. : bleu, sac à dos",
+    "مثال: أزرق، حقيبة ظهر"
+  ],
+  "Private identifying details": [
+    "Détails privés d’identification",
+    "تفاصيل خاصة للتعرّف على الغرض"
+  ],
+  "What details could an owner confirm?": [
+    "Quels détails le propriétaire pourrait-il confirmer ?",
+    "ما التفاصيل التي يستطيع المالك تأكيدها؟"
+  ],
+  "Optional. Only you can see these notes.": [
+    "Facultatif. Vous seul pouvez voir ces notes.",
+    "اختيارية. أنت وحدك من يستطيع رؤية هذه الملاحظات."
+  ],
+  "e.g. initials inside the front pocket": [
+    "Ex. : initiales à l’intérieur de la poche avant",
+    "مثال: الأحرف الأولى للاسم داخل الجيب الأمامي"
+  ],
+  "Publishing…": [
+    "Publication en cours…",
+    "جارٍ النشر…"
+  ],
+  "Publish item": [
+    "Publier l’objet",
+    "نشر الغرض"
+  ],
+  "Something went wrong. Please try again.": [
+    "Une erreur est survenue. Réessayez.",
+    "حدث خطأ. حاول مجددًا."
+  ],
+  "Sign in to submit a claim.": [
+    "Connectez-vous pour envoyer une demande.",
+    "سجّل الدخول لإرسال مطالبة."
+  ],
+  "Enter an explanation and identifying details.": [
+    "Ajoutez une explication et des détails d’identification.",
+    "أدخل شرحًا وتفاصيل للتعرّف على الغرض."
+  ],
+  "Claim submitted.": [
+    "Demande envoyée.",
+    "تم إرسال المطالبة."
+  ],
+  "Track it in your dashboard.": [
+    "Suivez-la dans votre tableau de bord.",
+    "تابعها في لوحة المطالبات."
+  ],
+  "Private ownership evidence": [
+    "Justificatifs privés de propriété",
+    "أدلة خاصة لإثبات الملكية"
+  ],
+  "Why do you think this item is yours?": [
+    "Pourquoi pensez-vous que cet objet vous appartient ?",
+    "لماذا تعتقد أن هذا الغرض لك؟"
+  ],
+  "Describe a mark, engraving, or other detail only you would know.": [
+    "Décrivez une marque, une gravure ou un détail que vous seul connaissez.",
+    "صِف علامة أو نقشًا أو تفصيلًا لا يعرفه سوى المالك."
+  ],
+  "Supporting evidence (optional)": [
+    "Justificatifs complémentaires (facultatifs)",
+    "أدلة إضافية (اختيارية)"
+  ],
+  "Submitting…": [
+    "Envoi en cours…",
+    "جارٍ الإرسال…"
+  ],
+  "Submit claim": [
+    "Envoyer la demande",
+    "إرسال المطالبة"
+  ],
+  "Loading dashboard…": [
+    "Chargement du tableau de bord…",
+    "جارٍ تحميل لوحة المطالبات…"
+  ],
+  "Sign in to view your claims dashboard.": [
+    "Connectez-vous pour consulter vos demandes.",
+    "سجّل الدخول لعرض لوحة مطالباتك."
+  ],
+  "Compare ownership evidence and manage returns for the items you found.": [
+    "Comparez les justificatifs et gérez la restitution des objets que vous avez trouvés.",
+    "قارن أدلة الملكية وأدر إعادة الأغراض التي عثرت عليها."
+  ],
+  "Loading claims…": [
+    "Chargement des demandes…",
+    "جارٍ تحميل المطالبات…"
+  ],
+  "Claims on items you found": [
+    "Demandes concernant les objets que vous avez trouvés",
+    "المطالبات بالأغراض التي عثرت عليها"
+  ],
+  "You haven’t reported any found items yet.": [
+    "Vous n’avez encore signalé aucun objet trouvé.",
+    "لم تبلغ عن أي معثورات بعد."
+  ],
+  "No claims yet.": [
+    "Aucune demande pour le moment.",
+    "لا توجد مطالبات بعد."
+  ],
+  "Claimant": [
+    "Demandeur",
+    "مقدّم المطالبة"
+  ],
+  "Your submitted claims": [
+    "Vos demandes envoyées",
+    "مطالباتك المُرسلة"
+  ],
+  "You haven’t submitted any claims yet.": [
+    "Vous n’avez encore envoyé aucune demande.",
+    "لم ترسل أي مطالبة بعد."
+  ],
+  "View claim": [
+    "Voir la demande",
+    "عرض المطالبة"
+  ],
+  "Item returned": [
+    "Objet restitué",
+    "تمت إعادة الغرض"
+  ],
+  "Open conversation": [
+    "Ouvrir la conversation",
+    "فتح المحادثة"
+  ],
+  "Your private item details": [
+    "Vos notes privées sur l’objet",
+    "ملاحظاتك الخاصة عن الغرض"
+  ],
+  "No private details recorded.": [
+    "Aucune note privée enregistrée.",
+    "لا توجد ملاحظات خاصة مسجّلة."
+  ],
+  "Claimant’s identifying details": [
+    "Détails fournis par le demandeur",
+    "تفاصيل التعرف التي قدّمها صاحب المطالبة"
+  ],
+  "Supporting evidence": [
+    "Justificatifs complémentaires",
+    "أدلة إضافية"
+  ],
+  "Accept claim": [
+    "Accepter la demande",
+    "قبول المطالبة"
+  ],
+  "Reject claim": [
+    "Refuser la demande",
+    "رفض المطالبة"
+  ],
+  "Marking returned…": [
+    "Restitution en cours d’enregistrement…",
+    "جارٍ تسجيل الإعادة…"
+  ],
+  "Mark item returned": [
+    "Marquer l’objet comme restitué",
+    "تسجيل إعادة الغرض"
+  ],
+  "Try again": [
+    "Réessayer",
+    "حاول مجددًا"
+  ],
+  "Conversations": [
+    "Conversations",
+    "المحادثات"
+  ],
+  "Loading conversations…": [
+    "Chargement des conversations…",
+    "جارٍ تحميل المحادثات…"
+  ],
+  "Your claim conversations will appear here.": [
+    "Les conversations liées à vos demandes apparaîtront ici.",
+    "ستظهر هنا المحادثات المرتبطة بمطالباتك."
+  ],
+  "Talk privately with the finder or claimant.": [
+    "Discutez en privé avec la personne qui a trouvé l’objet ou le demandeur.",
+    "تواصل بشكل خاص مع من عثر على الغرض أو مقدّم المطالبة."
+  ],
+  "Select a conversation to view messages.": [
+    "Sélectionnez une conversation pour afficher les messages.",
+    "اختر محادثة لعرض الرسائل."
+  ],
+  "Loading claim…": [
+    "Chargement de la demande…",
+    "جارٍ تحميل المطالبة…"
+  ],
+  "Sign in to view this claim.": [
+    "Connectez-vous pour consulter cette demande.",
+    "سجّل الدخول لعرض هذه المطالبة."
+  ],
+  "All conversations": [
+    "Toutes les conversations",
+    "جميع المحادثات"
+  ],
+  "This claim is unavailable.": [
+    "Cette demande est indisponible.",
+    "هذه المطالبة غير متاحة."
+  ],
+  "Claim": [
+    "Demande",
+    "مطالبة"
+  ],
+  "Private claim details": [
+    "Détails privés de la demande",
+    "تفاصيل المطالبة الخاصة"
+  ],
+  "Explanation": [
+    "Explication",
+    "الشرح"
+  ],
+  "Identifying details": [
+    "Détails d’identification",
+    "تفاصيل التعرف"
+  ],
+  "No messages yet.": [
+    "Aucun message pour le moment.",
+    "لا توجد رسائل بعد."
+  ],
+  "Claim messages": [
+    "Messages de la demande",
+    "رسائل المطالبة"
+  ],
+  "You": [
+    "Vous",
+    "أنت"
+  ],
+  "Foundly member": [
+    "Membre Foundly",
+    "عضو في Foundly"
+  ],
+  "Write a message": [
+    "Écrire un message",
+    "اكتب رسالة"
+  ],
+  "Sending…": [
+    "Envoi en cours…",
+    "جارٍ الإرسال…"
+  ],
+  "Send message": [
+    "Envoyer le message",
+    "إرسال الرسالة"
+  ],
+  "New claim submitted": [
+    "Nouvelle demande reçue",
+    "مطالبة جديدة"
+  ],
+  "Your claim was accepted": [
+    "Votre demande a été acceptée",
+    "قُبلت مطالبتك"
+  ],
+  "Your claim was rejected": [
+    "Votre demande a été refusée",
+    "رُفضت مطالبتك"
+  ],
+  "New claim message": [
+    "Nouveau message concernant une demande",
+    "رسالة جديدة بشأن مطالبة"
+  ],
+  "Item marked returned": [
+    "L’objet a été marqué comme restitué",
+    "سُجّلت إعادة الغرض"
+  ],
+  "Notifications": [
+    "Notifications",
+    "الإشعارات"
+  ],
+  "Manage your account and keep up with your claims.": [
+    "Gérez votre compte et suivez vos demandes.",
+    "أدر حسابك وتابع مطالباتك."
+  ],
+  "Your activity": [
+    "Votre activité",
+    "نشاطك"
+  ],
+  "Manage your claims": [
+    "Gérer vos demandes",
+    "إدارة مطالباتك"
+  ],
+  "Open your conversations": [
+    "Ouvrir vos conversations",
+    "فتح محادثاتك"
+  ],
+  "Marking as read…": [
+    "Marquage en cours…",
+    "جارٍ التحديث…"
+  ],
+  "Mark all as read": [
+    "Tout marquer comme lu",
+    "وضع علامة «مقروء» على الكل"
+  ],
+  "Loading notifications…": [
+    "Chargement des notifications…",
+    "جارٍ تحميل الإشعارات…"
+  ],
+  "No notifications yet.": [
+    "Aucune notification pour le moment.",
+    "لا توجد إشعارات بعد."
+  ],
+  "Unread": [
+    "Non lu",
+    "غير مقروء"
+  ],
+  "Notifications, {count} unread": [
+    "Notifications : {count} non lues",
+    "الإشعارات: {count} غير مقروءة"
+  ],
+  "Show photo {number}": [
+    "Afficher la photo {number}",
+    "عرض الصورة {number}"
+  ],
+  "{title}, photo {number}": [
+    "{title}, photo {number}",
+    "{title}، الصورة {number}"
+  ],
+  "Remove {name}": [
+    "Supprimer {name}",
+    "إزالة {name}"
+  ],
+  "{count} item": [
+    "{count} objet",
+    "غرض واحد"
+  ],
+  "{count} items": [
+    "{count} objets",
+    "الأغراض: {count}"
+  ],
+  "Electronics": [
+    "Électronique",
+    "إلكترونيات"
+  ],
+  "Accessories": [
+    "Accessoires",
+    "إكسسوارات"
+  ],
+  "Bags": [
+    "Sacs",
+    "حقائب"
+  ],
+  "Cards": [
+    "Cartes",
+    "بطاقات"
+  ],
+  "Keys": [
+    "Clés",
+    "مفاتيح"
+  ],
+  "Clothing": [
+    "Vêtements",
+    "ملابس"
+  ],
+  "Other": [
+    "Autre",
+    "أخرى"
+  ],
+  "Foundly helps you find lost belongings, verify ownership in private, and bring them home.": [
+    "Foundly vous aide à retrouver vos objets perdus et à prouver en privé qu’ils vous appartiennent.",
+    "يساعدك Foundly في العثور على أغراضك المفقودة وإثبات ملكيتها بخصوصية واستعادتها."
+  ],
+  "Browse found belongings and verify ownership privately with the person who found them.": [
+    "Parcourez les objets trouvés et vérifiez en privé leur propriété avec la personne qui les a trouvés.",
+    "تصفّح المعثورات وتحقّق من الملكية بشكل خاص مع من عثر عليها."
+  ],
+  "View dashboard": [
+    "Voir le tableau de bord",
+    "عرض لوحة المطالبات"
+  ],
+  "Arrange handoffs in a well-lit public place.": [
+    "Prévoyez la remise dans un lieu public bien éclairé.",
+    "رتّب التسليم في مكان عام جيد الإضاءة."
+  ],
+  "Cancel": [
+    "Annuler",
+    "إلغاء"
+  ],
+  "Confirm and accept": [
+    "Confirmer et accepter",
+    "تأكيد القبول"
+  ],
+  "Accept this ownership claim?": [
+    "Accepter cette demande de restitution ?",
+    "هل تريد قبول هذه المطالبة؟"
+  ],
+  "The claimant will be notified and other pending claims will be rejected.": [
+    "Le demandeur sera averti et les autres demandes en attente seront refusées.",
+    "سيتلقّى صاحب المطالبة إشعارًا، وستُرفض المطالبات الأخرى المعلّقة."
+  ],
+  "Invalid login credentials": [
+    "Identifiants incorrects",
+    "بيانات تسجيل الدخول غير صحيحة"
+  ],
+  "User already registered": [
+    "Ce compte existe déjà",
+    "هذا الحساب مسجّل بالفعل"
+  ],
+  "The AI listing assistant is currently unavailable.": [
+    "L’assistant IA est temporairement indisponible.",
+    "مساعد الذكاء الاصطناعي غير متاح حاليًا."
+  ],
+  "Last 7 days": [
+    "7 derniers jours",
+    "آخر 7 أيام"
+  ],
+  "Last 30 days": [
+    "30 derniers jours",
+    "آخر 30 يومًا"
+  ],
+  "All time": [
+    "Toutes les dates",
+    "كل التواريخ"
+  ],
+  "Claim from {name}": [
+    "Demande de {name}",
+    "مطالبة من {name}"
+  ],
+  "Listing assistant is unavailable.": [
+    "L’assistant IA est indisponible.",
+    "مساعد الذكاء الاصطناعي غير متاح."
+  ],
+  "Sign in to use the listing assistant.": [
+    "Connectez-vous pour utiliser l’assistant IA.",
+    "سجّل الدخول لاستخدام مساعد الإعلانات."
+  ],
+  "Too many requests. Try again shortly.": [
+    "Trop de demandes. Réessayez dans un instant.",
+    "طلبات كثيرة. حاول بعد قليل."
+  ],
+  "Only the finder can decide this claim": [
+    "Seule la personne qui a trouvé l’objet peut traiter cette demande.",
+    "من عثر على الغرض وحده يستطيع البت في المطالبة."
+  ],
+  "Only pending claims can be decided": [
+    "Seules les demandes en attente peuvent être traitées.",
+    "يمكن البت في المطالبات المعلّقة فقط."
+  ],
+  "Private claims are visible only to the finder and claimant.": [
+    "Seules la personne qui a trouvé l’objet et celle qui le réclame voient la demande.",
+    "لا يرى المطالبة الخاصة إلا مقدّمها ومن عثر على الغرض."
+  ]
+}

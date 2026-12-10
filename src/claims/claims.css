@@ -142,3 +142,9 @@
 @media (max-width: 51.99rem) {
   .claims-thread .claims-inbox, .claims-inbox-empty { display: none; }
 }
+
+.claims-confirmation { margin: auto; width: min(100% - 2rem, 27rem); }
+.claims-confirmation::backdrop { background: #0f172a66; }
+.claims-handoff { border-radius: .5rem; background: #ecfdf5; padding: .6rem .75rem; color: #065f46; }
+.claims-messages > .claims-own-message { background: #047857; color: white; }
+.claims-messages > .claims-own-message time { color: #ecfdf5; }

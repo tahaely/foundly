@@ -1,1 +1,8 @@
-{"framework":"vite","rewrites":[{"source":"/(.*)","destination":"/index.html"}]}
+{
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/ar/:path*", "destination": "/ar/index.html" },
+    { "source": "/fr/:path*", "destination": "/fr/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

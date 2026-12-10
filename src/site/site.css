@@ -192,3 +192,17 @@
 .fl-password button { display: grid; place-items: center; min-width: 2.7rem; border: 1px solid var(--fl-line); border-radius: .55rem; color: var(--fl-muted); }
 .fl-ai-assistant { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; padding: .8rem; border-radius: .65rem; background: var(--fl-lime); }
 .fl-ai-assistant p { font-size: .85rem; }
+
+.fl-brand > img { width: 2rem; height: 2rem; }
+.fl-header-actions { display: flex; align-items: center; gap: .55rem; }
+.fl-language { max-width: 7rem; min-height: 2.35rem; font-size: .82rem; }
+.fl-site[dir=rtl], :root[dir=rtl] .fl-site { font-family: "Segoe UI", Tahoma, system-ui, sans-serif; }
+:root[dir=rtl] .fl-site :is(h1, h2, h3, .fl-kicker, .fl-brand) { letter-spacing: normal; }
+:root[dir=rtl] .fl-directional { transform: scaleX(-1); }
+.fl-skip { inset-inline-start: .5rem; left: auto; }
+.fl-card-image .fl-statuses { inset-inline-start: .65rem; left: auto; }
+.fl-upload-previews button { inset-inline-end: .2rem; right: auto; }
+@media (max-width: 47.99rem) {
+  .fl-header-actions { gap: .35rem; }
+  .fl-mobile-nav a { text-align: center; overflow-wrap: anywhere; }
+}

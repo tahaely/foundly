@@ -1,9 +1,12 @@
+import { useI18n } from '../i18n'
+import { errorLabel } from '../i18n/config'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { supabase } from '../lib'
 import { errorMessage } from './data'
 
 export function ProfileControls({ userId }: { userId: string }) {
+  const { t } = useI18n()
   const [name, setName] = useState('')
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
@@ -51,15 +54,15 @@ export function ProfileControls({ userId }: { userId: string }) {
   }
 
   return <details className="panel fl-profile">
-    <summary>Account settings</summary>
+    <summary>{t("Account settings")}</summary>
     <form className="fl-form" onSubmit={edit}>
-      <label>Display name<input value={name} onChange={event => { setName(event.target.value); setSaved(false) }} required maxLength={80} disabled={loading || busy} /></label>
+      <label>{t("Display name")}<input value={name} onChange={event => { setName(event.target.value); setSaved(false) }} required maxLength={80} disabled={loading || busy} /></label>
       <div className="fl-profile-actions">
-        <button type="submit" className="button primary" disabled={loading || busy || !name.trim()}>Save profile</button>
-        <button type="button" className="button" onClick={logout} disabled={busy}>Log out</button>
+        <button type="submit" className="button primary" disabled={loading || busy || !name.trim()}>{t("Save profile")}</button>
+        <button type="button" className="button" onClick={logout} disabled={busy}>{t("Log out")}</button>
       </div>
-      {saved && <p role="status">Profile updated.</p>}
-      {error && <p role="alert" className="error">{error}</p>}
+      {saved && <p role="status">{t("Profile updated.")}</p>}
+      {error && <p role="alert" className="error">{t(errorLabel(error, "Could not update your profile."))}</p>}
     </form>
   </details>
 }

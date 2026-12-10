@@ -16,7 +16,7 @@ export type Item = {
 }
 export type ItemImage = { id: string; item_id: string; path: string }
 export type Listing = Item & { photos: ItemImage[] }
-export type Filters = { query: string; category: string; location: string; status: string }
+export type Filters = { query: string; category: string; location: string; status: string; since?: string }
 
 export async function readCategories() {
   const { data, error } = await supabase.from('categories').select('id,name').order('name')
@@ -38,12 +38,13 @@ export async function withPhotos(items: Item[]): Promise<Listing[]> {
 }
 
 export async function searchListings(filters: Filters) {
-  const { data, error } = await supabase.rpc('search_items', {
+  const query = supabase.rpc('search_items', {
     p_query: filters.query || null,
     p_category: filters.category || null,
     p_location: filters.location || null,
     p_status: filters.status || null,
   })
+  const { data, error } = await (filters.since ? query.gte("found_on", filters.since) : query)
   if (error) throw error
   return withPhotos((data ?? []) as Item[])
 }
@@ -52,9 +53,9 @@ export function photoUrl(path: string) {
   return supabase.storage.from('item-photos').getPublicUrl(path).data.publicUrl
 }
 
-export function formatDate(value: string) {
+export function formatDate(value: string, language = 'en') {
   const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString('en', {
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString(language, {
     month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
   })
 }

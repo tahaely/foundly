@@ -1,3 +1,5 @@
+import { useI18n } from '../i18n'
+import { errorLabel } from '../i18n/config'
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router'
 import { Camera, Sparkles, X } from 'lucide-react'
@@ -19,13 +21,15 @@ function PhotoPreview({ file }: { file: File }) {
 }
 
 export function Publish() {
+  const { t } = useI18n()
   const { user, loading } = useAuth()
-  if (loading) return <p className="fl-wrap fl-page" role="status">Checking your session…</p>
+  if (loading) return <p className="fl-wrap fl-page" role="status">{t("Checking your session…")}</p>
   if (!user) return <Navigate to="/login" state={{ from: '/publish' }} replace />
   return <PublishForm key={user.id} userId={user.id} />
 }
 
 function PublishForm({ userId }: { userId: string }) {
+  const { t } = useI18n()
   const navigate = useNavigate()
   const [draft, setDraft] = useState<DraftFields>({ title: '', description: '', category: '', tags: '' })
   const [photos, setPhotos] = useState<File[]>([])
@@ -82,7 +86,7 @@ function PublishForm({ userId }: { userId: string }) {
       setDetails(current => current || result.characteristics.join('\n'))
       setFeedback('Draft suggestions added to empty fields. Review them before publishing.')
     } catch (failure) {
-      setError(errorMessage(failure, 'Could not generate suggestions. You can still write the listing yourself.'))
+      setError(errorLabel(errorMessage(failure, ''), 'Could not generate suggestions. You can still write the listing yourself.'))
     } finally {
       setWorking(null)
     }
@@ -117,7 +121,7 @@ function PublishForm({ userId }: { userId: string }) {
         p_title: title,
         p_description: description,
         p_category_id: draft.category,
-        p_tags: [...new Set(draft.tags.split(',').map(tag => tag.trim()).filter(Boolean))],
+        p_tags: [...new Set(draft.tags.split(/[,،]/).map(tag => tag.trim()).filter(Boolean))],
         p_location: location,
         p_found_on: String(form.get('found_on')),
         p_images: paths,
@@ -139,35 +143,35 @@ function PublishForm({ userId }: { userId: string }) {
   const now = new Date()
   const today = new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10)
   return <section className="fl-wrap fl-page fl-publish">
-    <Link className="fl-text-link fl-back" to="/browse">← Browse items</Link>
-    <div className="fl-page-heading"><p className="fl-kicker">Help someone find it</p><h1>Report a found item</h1><p>Add a photo and describe where you found it.</p></div>
+    <Link className="fl-text-link fl-back" to="/browse">{t("Browse items")}</Link>
+    <div className="fl-page-heading"><p className="fl-kicker">{t("Help someone find it")}</p><h1>{t("Report a found item")}</h1><p>{t("Add a photo and describe where you found it.")}</p></div>
     <form className="fl-form fl-publish-form" onSubmit={submit}>
       <fieldset className="fl-form fl-panel" disabled={working !== null}>
-        <div><h2>Item photos</h2><p>Photos are public. Keep identifying marks and personal information out of the frame.</p></div>
-        <label className="fl-upload"><Camera aria-hidden="true" /><strong>Add photos</strong><span>Up to five photos, 5 MB each</span><input type="file" aria-label="Add item photos" multiple accept={formats.map(format => `image/${format}`).join(',')} onChange={addPhotos} /></label>
-        {photos.length > 0 && <div className="fl-upload-previews">{photos.map((file, index) => <div key={`${file.name}-${index}`}><PhotoPreview file={file} /><button type="button" aria-label={`Remove ${file.name}`} onClick={() => setPhotos(current => current.filter((_, position) => position !== index))}><X aria-hidden="true" size={16} /></button></div>)}</div>}
-        <div className="fl-ai-assistant"><div><strong>AI listing assistant</strong><p>Generate editable suggestions from an item photo.</p></div><button type="button" className="fl-button fl-ai-button" disabled={!assistantPhoto || loadingCategories} onClick={assist}><Sparkles size={17} aria-hidden="true" />{working === 'assist' ? 'Generating suggestions…' : 'Generate details with AI'}</button></div>
-        {photos.length > 0 && !assistantPhoto && <small>AI drafting needs a JPEG, PNG, or WebP photo up to 4 MB.</small>}
-        {feedback && <p className="fl-success" role="status">{feedback}</p>}
+        <div><h2>{t("Item photos")}</h2><p>{t("Photos are public. Keep identifying marks and personal information out of the frame.")}</p></div>
+        <label className="fl-upload"><Camera aria-hidden="true" /><strong>{t("Add photos")}</strong><span>{t("Up to five photos, 5 MB each")}</span><input type="file" aria-label={t("Add item photos")} multiple accept={formats.map(format => `image/${format}`).join(',')} onChange={addPhotos} /></label>
+        {photos.length > 0 && <div className="fl-upload-previews">{photos.map((file, index) => <div key={`${file.name}-${index}`}><PhotoPreview file={file} /><button type="button" aria-label={t("Remove {name}", { name: file.name })} onClick={() => setPhotos(current => current.filter((_, position) => position !== index))}><X aria-hidden="true" size={16} /></button></div>)}</div>}
+        <div className="fl-ai-assistant"><div><strong>{t("AI listing assistant")}</strong><p>{t("Generate editable suggestions from an item photo.")}</p></div><button type="button" className="fl-button fl-ai-button" disabled={!assistantPhoto || loadingCategories} onClick={assist}><Sparkles size={17} aria-hidden="true" />{working === 'assist' ? t("Generating suggestions…") : t("Generate details with AI")}</button></div>
+        {photos.length > 0 && !assistantPhoto && <small>{t("AI drafting needs a JPEG, PNG, or WebP photo up to 4 MB.")}</small>}
+        {feedback && <p className="fl-success" role="status">{t(feedback)}</p>}
       </fieldset>
       <fieldset className="fl-form fl-panel" disabled={working !== null}>
-        <h2>Public listing</h2>
-        <label>Item title<input required maxLength={120} value={draft.title} onChange={event => setDraft({ ...draft, title: event.target.value })} placeholder="e.g. Navy backpack" /></label>
-        <label>Description<textarea required rows={4} value={draft.description} onChange={event => setDraft({ ...draft, description: event.target.value })} placeholder="Describe the item in a few words." /></label>
+        <h2>{t("Public listing")}</h2>
+        <label>{t("Item title")}<input required maxLength={120} value={draft.title} onChange={event => setDraft({ ...draft, title: event.target.value })} placeholder={t("e.g. Navy backpack")} /></label>
+        <label>{t("Description")}<textarea required rows={4} value={draft.description} onChange={event => setDraft({ ...draft, description: event.target.value })} placeholder={t("Describe the item in a few words.")} /></label>
         <div className="fl-field-row">
-          <label>Category<select required value={draft.category} onChange={event => setDraft({ ...draft, category: event.target.value })}><option value="">{loadingCategories ? 'Loading categories…' : 'Choose a category'}</option>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
-          <label>Date found<input required type="date" name="found_on" defaultValue={today} max={today} /></label>
+          <label>{t("Category")}<select required value={draft.category} onChange={event => setDraft({ ...draft, category: event.target.value })}><option value="">{loadingCategories ? t("Loading categories…") : t("Choose a category")}</option>{categories.map(category => <option key={category.id} value={category.id}>{t(category.name)}</option>)}</select></label>
+          <label>{t("Date found")}<input required type="date" name="found_on" defaultValue={today} max={today} /></label>
         </div>
-        {categoryError && <p className="fl-error" role="alert">{categoryError}</p>}
-        <label>Approximate location<input required name="location" maxLength={160} placeholder="e.g. Central Library" /><small>Use a neighborhood or landmark. Leave out personal addresses.</small></label>
-        <label>Tags <small>Optional, separated by commas</small><input value={draft.tags} onChange={event => setDraft({ ...draft, tags: event.target.value })} placeholder="e.g. blue, backpack" /></label>
+        {categoryError && <p className="fl-error" role="alert">{t(errorLabel(categoryError, "Could not load categories."))}</p>}
+        <label>{t("Approximate location")}<input required name="location" maxLength={160} placeholder={t("e.g. Central Library")} /><small>{t("Use a neighborhood or landmark. Leave out personal addresses.")}</small></label>
+        <label>{t("Tags")}{" "}<small>{t("Optional, separated by commas")}</small><input value={draft.tags} onChange={event => setDraft({ ...draft, tags: event.target.value })} placeholder={t("e.g. blue, backpack")} /></label>
       </fieldset>
       <fieldset className="fl-form fl-panel" disabled={working !== null}>
-        <h2>Private identifying details</h2>
-        <label>What details could an owner confirm? <small>Optional. Only you can see these notes.</small><textarea rows={3} value={details} onChange={event => setDetails(event.target.value)} placeholder="e.g. initials inside the front pocket" /></label>
+        <h2>{t("Private identifying details")}</h2>
+        <label>{t("What details could an owner confirm?")}{" "}<small>{t("Optional. Only you can see these notes.")}</small><textarea rows={3} value={details} onChange={event => setDetails(event.target.value)} placeholder={t("e.g. initials inside the front pocket")} /></label>
       </fieldset>
-      {error && <p className="fl-error" role="alert">{error}</p>}
-      <button type="submit" className="fl-button fl-primary" disabled={working !== null || loadingCategories || !categories.length}>{working === 'publish' ? 'Publishing…' : 'Publish item'}</button>
+      {error && <p className="fl-error" role="alert">{t(errorLabel(error, "Could not publish the item."))}</p>}
+      <button type="submit" className="fl-button fl-primary" disabled={working !== null || loadingCategories || !categories.length}>{working === 'publish' ? t("Publishing…") : t("Publish item")}</button>
     </form>
   </section>
 }
