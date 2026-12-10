@@ -203,7 +203,7 @@ function ItemDetailContent({ id }: { id?: string }) {
   }, [item])
   useEffect(() => {
     if (!id) return
-    const channel = supabase.channel(`public-item-${id}`)
+    const channel = supabase.channel(`public-item-${id}`, { config: { postgres_changes_options: { wait: true } } })
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'items', filter: `id=eq.${id}` }, ({ new: next }) => {
         setItem(current => current ? { ...current, status: (next as Item).status } : current)
       }).subscribe()

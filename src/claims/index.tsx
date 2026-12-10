@@ -79,11 +79,12 @@ function useLiveData<T>(
     }
 
     void refresh()
-    const channel = supabase.channel(`foundly-claims:${channelId}:${scope}:${revision}`)
+    const channel = supabase.channel(`foundly-claims:${channelId}:${scope}:${revision}`, {
+      config: { postgres_changes_options: { wait: true } },
+    })
     for (const subscription of getSubscriptions(scope)) {
-      channel.on('postgres_changes', { event: '*', schema: 'public', ...subscription }, () => {
-        void refresh()
-      })
+      channel.on('postgres_changes', { event: 'INSERT', schema: 'public', ...subscription }, refresh)
+      channel.on('postgres_changes', { event: 'UPDATE', schema: 'public', ...subscription }, refresh)
     }
     channel.subscribe((status) => {
       if (status === 'SUBSCRIBED') void refresh()
