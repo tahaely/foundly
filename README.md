@@ -8,7 +8,7 @@ Foundly helps people recover lost belongings. Finders post a public listing with
 
 ## Languages
 
-Foundly supports English, French, and Arabic. The language menu saves your preference, and Arabic mirrors the interface right-to-left. Visit the [French homepage](https://foundly-tau.vercel.app/fr/) or the [Arabic homepage](https://foundly-tau.vercel.app/ar/) to share a link with localized metadata.
+Foundly supports English, French, and Arabic. The language menu shows the active language, saves your preference, and is usable from the keyboard. Arabic mirrors the interface right-to-left. Visit the [French homepage](https://foundly-tau.vercel.app/fr/) or the [Arabic homepage](https://foundly-tau.vercel.app/ar/) to share a link with localized metadata.
 
 Search recognizes English and French stems and language-neutral tokens for Arabic. Listings, claims, and messages remain in the language their authors used.
 
@@ -19,7 +19,7 @@ Search recognizes English and French stems and language-neutral tokens for Arabi
 - Submit ownership evidence, compare claims, and chat privately with the finder in Realtime.
 - Accept a single claim, reject competing claims, and mark the item returned.
 - Follow claim and message activity through persistent in-app notifications.
-- Continue as a guest, or create an account and sign in. Guest access is tied to that browser session. You can update your display name. Demo listings use generated photos and are for browsing only.
+- Continue as a guest, or create an account and sign in. Guest access is tied to that browser session. You can update your display name. Browse-only demo listings include English, French, and Arabic examples with generated photos.
 
 ## Architecture
 
@@ -69,7 +69,7 @@ Link the intended Supabase project, then apply version-controlled database chang
 ```sh
 supabase link --project-ref <project-ref>
 supabase db push
-# Use --include-seed on a new demo project to add the four browse-only listings.
+# Use --include-seed on a new demo project to add the four original browse-only listings.
 supabase functions deploy listing-assistant --no-verify-jwt
 ```
 

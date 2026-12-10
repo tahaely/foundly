@@ -32,11 +32,6 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     t: translate.bind(null, language),
     setLanguage(next) {
       try { localStorage.setItem('foundly.language', next) } catch { /* Storage is optional. */ }
-      const url = new URL(location.href)
-      if (/^\/(ar|fr)(?=\/|$)/.test(url.pathname)) {
-        url.searchParams.set('lang', next)
-        history.replaceState(history.state, '', url)
-      }
       setCurrentLanguage(next)
     },
   }), [language])

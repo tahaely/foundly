@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n'
+import { LanguageSwitcher } from '../i18n/LanguageSwitcher'
 import { errorLabel, stateLabel } from '../i18n/config'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
@@ -20,7 +21,7 @@ function Icon({ name }: { name: IconName }) {
 }
 
 export function Layout({ children }: { children?: ReactNode }) {
-  const { language, setLanguage, t } = useI18n()
+  const { t } = useI18n()
   const { user } = useAuth()
   return (
     <div className="fl-site">
@@ -34,14 +35,7 @@ export function Layout({ children }: { children?: ReactNode }) {
             <Link to="/publish" className="fl-button fl-primary"><Icon name="plus" />{" "}{t("Report found item")}</Link>
           </nav>
           <div className="fl-header-actions">
-            <select className="fl-language" aria-label={t('Language')} value={language} onChange={event => {
-              const selected = event.currentTarget.value
-              if (selected === 'en' || selected === 'fr' || selected === 'ar') setLanguage(selected)
-            }}>
-              <option value="en" lang="en">English</option>
-              <option value="fr" lang="fr">Français</option>
-              <option value="ar" lang="ar">العربية</option>
-            </select>
+            <LanguageSwitcher />
             {user ? <NotificationBell /> : <div className="fl-mobile-header"><Link to="/login" className="fl-text-link">{t('Sign in')}</Link></div>}
           </div>
         </div>
@@ -101,6 +95,10 @@ const demoPhotos: Record<string, string> = {
   '20000000-0000-4000-8000-000000000002': '/demo/keys.webp',
   '20000000-0000-4000-8000-000000000003': '/demo/tote.webp',
   '20000000-0000-4000-8000-000000000004': '/demo/scarf.webp',
+  '20000000-0000-4000-8000-000000000005': '/demo/backpack.webp',
+  '20000000-0000-4000-8000-000000000006': '/demo/bottle.webp',
+  '20000000-0000-4000-8000-000000000007': '/demo/glasses.webp',
+  '20000000-0000-4000-8000-000000000008': '/demo/headphones.webp',
 }
 
 function listingPhoto(item: Listing, index = 0) {
@@ -185,6 +183,7 @@ export function Browse() {
   const category = params.get('category') ?? ''
   const location = params.get('location') ?? ''
   const status = params.get('status') ?? ''
+  const hasFilters = [...params.keys()].some(key => key !== 'lang')
   const days = params.get('days')
   const since = days === '7' || days === '30'
     ? new Date(Date.now() - (Number(days) - 1) * 86_400_000).toISOString().slice(0, 10)
@@ -195,6 +194,8 @@ export function Browse() {
   function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const next = new URLSearchParams()
+    const retainedLanguage = params.get('lang')
+    if (retainedLanguage) next.set('lang', retainedLanguage)
     new FormData(event.currentTarget).forEach((value, key) => {
       if (typeof value === 'string' && value.trim()) next.set(key, value.trim())
     })
@@ -212,8 +213,8 @@ export function Browse() {
       <label>{t("Status")}<select name="status" defaultValue={status}><option value="">{t("All statuses")}</option><option value="available">{t("Available")}</option><option value="claimed">{t("Claimed")}</option><option value="returned">{t("Returned")}</option></select></label>
       <button className="fl-button fl-primary" type="submit"><Icon name="search" />{" "}{t("Search")}</button>
     </form>
-    <div className="fl-explore-results"><div className="fl-results"><p aria-live="polite">{loading ? t("Searching…") : error ? '' : t(items.length === 1 ? "{count} item" : "{count} items", { count: items.length })}</p>{params.size > 0 && <Link className="fl-text-link" to="/browse">{t("Clear filters")}</Link>}</div>
-    {error ? <p className="fl-error" role="alert">{t(errorLabel(error, "Could not load listings."))}</p> : items.length ? <ItemCards items={items} categories={categories} /> : !loading && <div className="fl-empty"><Icon name="search" /><h2>{t("No items found")}</h2><p>{t("Try another search or clear your filters.")}</p>{params.size > 0 && <Link className="fl-button fl-primary" to="/browse">{t("Clear filters")}</Link>}</div>}
+    <div className="fl-explore-results"><div className="fl-results"><p aria-live="polite">{loading ? t("Searching…") : error ? '' : t(items.length === 1 ? "{count} item" : "{count} items", { count: items.length })}</p>{hasFilters && <Link className="fl-text-link" to="/browse">{t("Clear filters")}</Link>}</div>
+    {error ? <p className="fl-error" role="alert">{t(errorLabel(error, "Could not load listings."))}</p> : items.length ? <ItemCards items={items} categories={categories} /> : !loading && <div className="fl-empty"><Icon name="search" /><h2>{t("No items found")}</h2><p>{t("Try another search or clear your filters.")}</p>{hasFilters && <Link className="fl-button fl-primary" to="/browse">{t("Clear filters")}</Link>}</div>}
     </div></div>
   </section>
 }

@@ -1066,5 +1066,9 @@
   "AI suggestions require an account. You can publish manually as a guest.": [
     "Les suggestions IA nécessitent un compte. Les invités peuvent publier manuellement.",
     "تتطلّب اقتراحات الذكاء الاصطناعي حسابًا. يمكنك النشر يدويًا كضيف."
+  ],
+  "Language: {name}": [
+    "Langue : {name}",
+    "اللغة: {name}"
   ]
 }
